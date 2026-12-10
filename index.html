@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>SPL – Swiss Premium League | Titelsponsoring</title>
 <meta name="description" content="Eine einmalige Chance, Titelsponsor der SPL zu werden. Eine Liga im Aufbruch, bereit für einen Partner, der von Beginn an mitgestaltet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -406,6 +406,104 @@
   .reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
   .reveal.in{ opacity:1; transform:translateY(0); }
 
+  /* ===== MOBILE-OPTIMIERUNG ===== */
+  @media(max-width:760px){
+    :root{ --header-h:64px; }
+    .wrap, .header-inner, .hero-inner{ padding-left:20px; padding-right:20px; }
+    .section{ padding:64px 0; }
+    .section.tight{ padding:56px 0; }
+    .empower, .activation{ padding:72px 0; }
+    .stats{ padding:80px 0 44px; }
+    h2{ font-size:clamp(30px,8.6vw,40px); margin-bottom:16px; }
+    p{ font-size:16px; }
+    .lede{ font-size:18px; }
+    .eyebrow{ font-size:12px; letter-spacing:.18em; }
+
+    /* Header */
+    .logo img{ height:38px; }
+    header:not(.scrolled){ background:linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,0)); }
+    .burger{ width:auto; min-width:64px; height:42px; padding:0 14px; }
+    .mobile-panel{ padding:20px 22px calc(24px + env(safe-area-inset-bottom)); overflow-y:auto; }
+    .mobile-panel a{ font-size:28px; padding:12px 0; }
+    .mobile-panel .close-x{ padding:8px 4px; margin-bottom:8px; }
+
+    /* Hero: waechst mit dem Inhalt, nichts wird mehr abgeschnitten */
+    .hero{ height:auto; min-height:100svh; min-height:100dvh; }
+    .hero img{ object-position:62% 20%; }
+    .hero::before{ background:linear-gradient(0deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.72) 45%, rgba(0,0,0,.35) 75%, rgba(0,0,0,.6) 100%); }
+    .hero-content{ padding-top:calc(var(--header-h) + 28px); padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
+    .hero-spacer{ display:none; }
+    .hero h1{ font-size:clamp(34px,10.2vw,46px); max-width:none; line-height:.98; margin-bottom:16px; }
+    .hero .sub{ font-size:15.5px; line-height:1.25; letter-spacing:.03em; margin-bottom:14px; }
+    .hero p.body{ font-size:15.5px; line-height:1.55; margin-bottom:24px; max-width:none; }
+    .hero-ctas{ flex-direction:column; gap:12px; }
+    .hero-ctas .btn{ width:100%; justify-content:center; padding:16px 20px; }
+    .hero-ctas .btn-primary{ display:none; } /* Button ist bereits fest unten eingeblendet */
+    .scroll-cue{ display:none; }
+    .hero::after{ display:none; }
+    .hero h1{ overflow-wrap:break-word; hyphens:auto; }
+
+    /* Buttons / Touch */
+    .btn{ min-height:48px; }
+    .slide .cap{ left:12px; bottom:12px; right:12px; font-size:13px; padding:8px 12px; }
+    .slideshow{ margin-top:20px; }
+    .tag-row{ gap:8px; }
+    .tag{ font-size:12.5px; padding:7px 12px; }
+
+    /* Inhalte */
+    .warum-top{ gap:32px; margin-bottom:44px; }
+    .club-map{ padding:14px; }
+    .stat{ padding-left:18px; }
+    .stat .label{ font-size:15px; max-width:none; }
+    .stats-total .txt{ font-size:15px; }
+    .fact-chip{ max-width:none; width:100%; }
+    .zg-card, .act-item{ padding:26px 20px; }
+    .vcard{ padding:26px 22px; min-height:0; gap:20px; }
+    .vtext{ font-size:16.5px; }
+    .vtitle{ font-size:28px; }
+    .empower-media .cap{ left:0; bottom:16px; max-width:80%; }
+    .stat-mini-row{ gap:24px; margin-top:28px; }
+    .academy-highlight{ padding:22px 20px; }
+    .academy-highlight-num{ font-size:52px; }
+    .timeline{ margin-top:36px; }
+    .tl-item{ padding-bottom:36px; }
+    .tl-num{ font-size:26px; }
+    .tl-body{ padding-left:22px; }
+    .tl-title{ font-size:21px; }
+    .act-intro{ margin-bottom:36px; }
+    .contact-grid{ gap:36px; }
+    .contact-card{ padding:26px 20px; }
+    .contact-mail{ font-size:17px; word-break:break-word; }
+    .process-step{ padding:18px; }
+    .process-text{ font-size:14.5px; }
+    .chance-grid{ gap:32px; }
+    .srf-grid{ gap:28px; }
+    .mood-media{ margin-top:24px; }
+    .mood-media img{ max-height:300px; }
+
+    /* Diagramm: Beschriftungen im skalierten SVG lesbar halten */
+    .chart-section{ margin-top:40px; }
+    .chart-legend-row{ gap:16px; }
+    .chart-bar-label{ font-size:27px; }
+    .chart-year-label{ font-size:23px; }
+    .chart-trend{ stroke-width:3.5; }
+
+    /* Formular: 16px verhindert das Auto-Zoomen auf iOS */
+    .form-field input, .form-field select, .form-field textarea{ font-size:16px; padding:12px; }
+    .form-field label{ font-size:12.5px; }
+    .form-actions .btn{ width:100%; justify-content:center; }
+
+    /* Footer + fester Button */
+    footer{ padding:44px 0 calc(100px + env(safe-area-inset-bottom)); }
+    .footer-links{ gap:14px 22px; }
+    .mobile-sticky-cta{ padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+    .mobile-sticky-cta a{ padding:15px; font-size:17px; border-radius:6px; }
+  }
+  @media(max-width:380px){
+    .hero h1{ font-size:32px; }
+    .wrap, .header-inner, .hero-inner{ padding-left:16px; padding-right:16px; }
+  }
+
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
     .reveal{ opacity:1; transform:none; transition:none; }
@@ -455,7 +553,7 @@
     <img src="images/06_sprungwurf-hoch-konzentriert.jpg" alt="Spielerin im Sprungwurf, hoch über der Abwehr">
     <div class="hero-content">
       <div class="hero-inner">
-        <div style="height:90px;">&nbsp;</div>
+        <div class="hero-spacer" style="height:90px;">&nbsp;</div>
         <h1>Eine einmalige Chance, Titelsponsor der Zukunft des Schweizer <span class="redword">Frauenhandballs</span> zu werden</h1>
         <div class="sub">Eine einmalige Gelegenheit, die grösste Bühne für Frauen-Spitzensport in der Schweiz von Beginn an mitzuprägen.</div>
         <p class="body">Seit einer Saison ist die Titelposition offen — nicht aus Mangel an Interesse, sondern aus Anspruch. Wer jetzt einsteigt, wird Teil der Vorreiterrolle der SPL für Female Empowerment im Schweizer Sport. Die SPL sucht keinen Sponsor von der Stange, sondern einen Partner, der eine wachsende Liga von Beginn an mitprägt.</p>
