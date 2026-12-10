@@ -105,7 +105,7 @@
   .mobile-panel .btn{ margin-top:24px; text-align:center; justify-content:center; }
 
   .hero{
-    height:100svh; min-height:720px; position:relative; display:flex; align-items:flex-end;
+    min-height:max(100svh,720px); position:relative; display:flex; align-items:flex-end;
     background:var(--black); overflow:hidden;
   }
   .hero img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 22%;
@@ -120,10 +120,10 @@
     background:linear-gradient(115deg, transparent 40%, rgba(186,27,34,.34) 55%, rgba(186,27,34,.08) 75%, transparent 90%);
     mix-blend-mode:screen; z-index:2; pointer-events:none;
   }
-  .hero-content{ position:relative; z-index:3; width:100%; padding-bottom:min(9vh,92px); padding-top:130px; }
+  .hero-content{ position:relative; z-index:3; width:100%; padding-bottom:min(9vh,92px); padding-top:calc(var(--header-h) + 36px); }
   .hero-inner{ max-width:var(--wrap); margin:0 auto; padding:0 32px; }
   .hero h1{
-    color:#fff; font-size:clamp(40px,6.4vw,84px); max-width:16ch; margin-bottom:20px;
+    color:#fff; font-size:clamp(40px,min(6.4vw,10.5vh),84px); max-width:20ch; margin-bottom:20px;
     background:linear-gradient(100deg,#fff 60%, #ffdada 100%);
     -webkit-background-clip:text; background-clip:text;
   }
@@ -553,7 +553,7 @@
     <img src="images/06_sprungwurf-hoch-konzentriert.jpg" alt="Spielerin im Sprungwurf, hoch über der Abwehr">
     <div class="hero-content">
       <div class="hero-inner">
-        <div class="hero-spacer" style="height:90px;">&nbsp;</div>
+        <div class="hero-spacer" style="height:0;"></div>
         <h1>Eine einmalige Chance, Titelsponsor der Zukunft des Schweizer <span class="redword">Frauenhandballs</span> zu werden</h1>
         <div class="sub">Eine einmalige Gelegenheit, die grösste Bühne für Frauen-Spitzensport in der Schweiz von Beginn an mitzuprägen.</div>
         <p class="body">Seit einer Saison ist die Titelposition offen — nicht aus Mangel an Interesse, sondern aus Anspruch. Wer jetzt einsteigt, wird Teil der Vorreiterrolle der SPL für Female Empowerment im Schweizer Sport. Die SPL sucht keinen Sponsor von der Stange, sondern einen Partner, der eine wachsende Liga von Beginn an mitprägt.</p>
